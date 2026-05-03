@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Plugin-Id: sql-formatter
+Plugin-Name: SQL 格式化工具
+Plugin-Version: 1.0.0
+Plugin-Description: 提供 SQL 语句格式化、关键字高亮和压缩功能
+Plugin-Main-Class: com.javafxtools.plugin.sql.SqlFormatterPlugin
+Plugin-Hot-Loadable: true
+Plugin-Category: Formatter
+Plugin-Author: JavaFX Tools Team

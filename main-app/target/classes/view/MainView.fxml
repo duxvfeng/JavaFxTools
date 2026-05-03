@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.javafxtools.main.controller.MainController"
+            prefHeight="800.0" prefWidth="1200.0">
+    
+    <top>
+        <VBox styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="header-content">
+                <Label text="JavaFX Tools" styleClass="app-title">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="pluginManagerBtn" text="插件管理" 
+                        onAction="#openPluginManager" styleClass="header-button" />
+                <Button fx:id="refreshBtn" text="刷新" 
+                        onAction="#refreshPlugins" styleClass="header-button" />
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="SELECTED_TAB" styleClass="main-tab-pane">
+            <Tab text="首页" closable="false" styleClass="home-tab">
+                <content>
+                    <ScrollPane fitToWidth="true" fitToHeight="true">
+                        <VBox spacing="20.0" padding="20.0" styleClass="home-content">
+                            <Label text="欢迎使用 JavaFX Tools" styleClass="section-title">
+                                <font>
+                                    <Font size="24.0" />
+                                </font>
+                            </Label>
+                            
+                            <Label text="JavaFX Tools 是一个基于插件架构的桌面工具集，支持冷热加载扩展。" 
+                                   styleClass="intro-text" wrapText="true">
+                                <font>
+                                    <Font size="14.0" />
+                                </font>
+                            </Label>
+                            
+                            <TitledPane text="插件格式说明" animated="true" expanded="true" styleClass="info-pane">
+                                <VBox spacing="15.0" padding="10.0">
+                                    <Label text="插件必须是一个包含以下信息的 JAR 文件：" styleClass="subtitle" />
+                                    <VBox spacing="8.0" styleClass="plugin-info">
+                                        <Label text="• Plugin-Id: 插件唯一标识符" />
+                                        <Label text="• Plugin-Name: 插件显示名称" />
+                                        <Label text="• Plugin-Version: 插件版本号" />
+                                        <Label text="• Plugin-Description: 插件描述" />
+                                        <Label text="• Plugin-Main-Class: 插件主类（实现 ToolPlugin 接口）" />
+                                        <Label text="• Plugin-Hot-Loadable: 是否支持热加载 (true/false)" />
+                                        <Label text="• Plugin-Category: 插件分类" />
+                                        <Label text="• Plugin-Author: 作者信息" />
+                                    </VBox>
+                                    
+                                    <Label text="MANIFEST.MF 示例：" styleClass="subtitle" />
+                                    <TextArea editable="false" wrapText="true" prefRowCount="10" 
+                                              styleClass="code-area">
+Manifest-Version: 1.0
+Plugin-Id: json-formatter
+Plugin-Name: JSON 格式化工具
+Plugin-Version: 1.0.0
+Plugin-Description: 提供 JSON 字符串格式化和压缩功能
+Plugin-Main-Class: com.javafxtools.plugin.json.JsonFormatterPlugin
+Plugin-Hot-Loadable: true
+Plugin-Category: Formatter
+Plugin-Author: Developer
+                                    </TextArea>
+                                    
+                                    <Label text="注意：插件主类必须实现 com.javafxtools.plugin.api.ToolPlugin 接口" 
+                                           styleClass="warning-text" />
+                                </VBox>
+                            </TitledPane>
+                            
+                            <TitledPane text="插件安装方式" animated="true" expanded="true" styleClass="info-pane">
+                                <VBox spacing="15.0" padding="10.0">
+                                    <Label text="有两种安装插件的方式：" styleClass="subtitle" />
+                                    
+                                    <VBox spacing="10.0">
+                                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                            <Label text="1. 冷安装" styleClass="install-type">
+                                                <font>
+                                                    <Font size="16.0" />
+                                                </font>
+                                            </Label>
+                                        </HBox>
+                                        <VBox spacing="5.0" padding="0 0 0 20 0">
+                                            <Label text="步骤：" />
+                                            <Label text="• 将插件 JAR 文件复制到应用目录下的 plugins/ 文件夹" />
+                                            <Label text="• 重启应用程序" />
+                                            <Label text="• 适用场景：不支持热加载的插件" />
+                                        </VBox>
+                                    </VBox>
+                                    
+                                    <VBox spacing="10.0">
+                                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                            <Label text="2. 热安装" styleClass="install-type">
+                                                <font>
+                                                    <Font size="16.0" />
+                                                </font>
+                                            </Label>
+                                        </HBox>
+                                        <VBox spacing="5.0" padding="0 0 0 20 0">
+                                            <Label text="步骤：" />
+                                            <Label text="• 点击顶部菜单栏的「插件管理」按钮" />
+                                            <Label text="• 选择「热安装」选项卡" />
+                                            <Label text="• 拖放或选择插件 JAR 文件" />
+                                            <Label text="• 等待安装完成，无需重启应用" />
+                                            <Label text="• 适用场景：支持热加载的插件 (Plugin-Hot-Loadable: true)" />
+                                        </VBox>
+                                    </VBox>
+                                </VBox>
+                            </TitledPane>
+                            
+                            <TitledPane text="默认工具" animated="true" expanded="true" styleClass="info-pane">
+                                <VBox spacing="10.0" padding="10.0">
+                                    <Label text="本工具集内置以下默认工具：" styleClass="subtitle" />
+                                    <GridPane hgap="20.0" vgap="10.0">
+                                        <ColumnConstraints>
+                                            <ColumnConstraints prefWidth="150.0" />
+                                            <ColumnConstraints />
+                                        </ColumnConstraints>
+                                        <rowConstraints>
+                                            <RowConstraints />
+                                            <RowConstraints />
+                                        </rowConstraints>
+                                        <Label text="JSON 格式化" GridPane.columnIndex="0" GridPane.rowIndex="0" 
+                                               styleClass="tool-name" />
+                                        <Label text="支持 JSON 字符串格式化、压缩、语法校验" 
+                                               GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <Label text="SQL 格式化" GridPane.columnIndex="0" GridPane.rowIndex="1" 
+                                               styleClass="tool-name" />
+                                        <Label text="支持 SQL 语句格式化、关键字高亮、压缩" 
+                                               GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    </GridPane>
+                                </VBox>
+                            </TitledPane>
+                        </VBox>
+                    </ScrollPane>
+                </content>
+            </Tab>
+        </TabPane>
+    </center>
+    
+    <bottom>
+        <HBox alignment="CENTER_LEFT" padding="5 10 5 10" styleClass="status-bar">
+            <Label fx:id="statusLabel" text="就绪" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="pluginCountLabel" text="已加载插件: 0" />
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.javafxtools.main.controller.PluginManagerController"
+            prefHeight="600.0" prefWidth="900.0">
+    
+    <top>
+        <VBox styleClass="plugin-header">
+            <HBox alignment="CENTER_LEFT" spacing="10.0" padding="10 20 10 20">
+                <Label text="插件管理" styleClass="plugin-title">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="closeBtn" text="关闭" onAction="#closeWindow" 
+                        styleClass="close-button" />
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="plugin-tab-pane">
+            <Tab text="已安装插件">
+                <content>
+                    <VBox spacing="10.0" padding="15.0">
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Button fx:id="refreshListBtn" text="刷新列表" 
+                                    onAction="#refreshPluginList" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label text="双击插件可启用/禁用" styleClass="hint-text" />
+                        </HBox>
+                        
+                        <ListView fx:id="pluginListView" VBox.vgrow="ALWAYS">
+                            <cellFactory>
+                                <ListCell fx:factory="com.javafxtools.main.view.PluginListCell" />
+                            </cellFactory>
+                        </ListView>
+                    </VBox>
+                </content>
+            </Tab>
+            
+            <Tab text="热安装">
+                <content>
+                    <VBox spacing="20.0" padding="20.0" fx:id="hotInstallContainer">
+                        <Label text="热安装插件" styleClass="section-title">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                        </Label>
+                        
+                        <Label text="支持热加载的插件可以直接安装，无需重启应用" 
+                               wrapText="true" styleClass="install-desc" />
+                        
+                        <VBox fx:id="dropZone" styleClass="drop-zone" VBox.vgrow="ALWAYS"
+                              alignment="CENTER" spacing="10.0">
+                            <Circle radius="30.0" styleClass="drop-icon" />
+                            <Label text="将插件 JAR 文件拖放到此处" styleClass="drop-hint">
+                                <font>
+                                    <Font size="16.0" />
+                                </font>
+                            </Label>
+                            <Label text="或者" styleClass="drop-or" />
+                            <Button fx:id="selectFileBtn" text="选择文件" 
+                                    onAction="#selectPluginFile" styleClass="browse-button" />
+                        </VBox>
+                        
+                        <VBox fx:id="installProgressPane" visible="false" managed="false" 
+                              spacing="15.0" alignment="CENTER">
+                            <Label fx:id="installStatusLabel" text="正在安装..." 
+                                   styleClass="install-status">
+                                <font>
+                                    <Font size="18.0" />
+                                </font>
+                            </Label>
+                            <ProgressIndicator fx:id="installProgressIndicator" 
+                                    prefWidth="100.0" prefHeight="100.0" />
+                            <Label fx:id="installProgressLabel" text="0%" />
+                        </VBox>
+                        
+                        <VBox fx:id="installResultPane" visible="false" managed="false"
+                              spacing="10.0" alignment="CENTER">
+                            <Label fx:id="installResultLabel" text="" styleClass="install-result">
+                                <font>
+                                    <Font size="20.0" />
+                                </font>
+                            </Label>
+                            <Button fx:id="continueBtn" text="继续" onAction="#resetInstallUI" />
+                        </VBox>
+                        
+                        <HBox spacing="10.0" alignment="CENTER">
+                            <Label fx:id="selectedFileLabel" text="未选择文件" 
+                                   styleClass="selected-file" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+            
+            <Tab text="插件开发指南">
+                <content>
+                    <ScrollPane fitToWidth="true">
+                        <VBox spacing="15.0" padding="20.0">
+                            <Label text="插件开发指南" styleClass="section-title">
+                                <font>
+                                    <Font size="20.0" />
+                                </font>
+                            </Label>
+                            
+                            <Label text="要创建一个插件，需要完成以下步骤：" styleClass="subtitle" />
+                            
+                            <VBox spacing="15.0">
+                                <Label text="1. 引入 plugin-api 依赖" styleClass="step-title">
+                                    <font>
+                                        <Font size="16.0" />
+                                    </font>
+                                </Label>
+                                <TextArea editable="false" wrapText="true" prefRowCount="10"
+                                          styleClass="code-area">
+<dependency>
+    <groupId>com.javafxtools</groupId>
+    <artifactId>plugin-api</artifactId>
+    <version>1.0.0</version>
+</dependency>
+                                </TextArea>
+                                
+                                <Label text="2. 实现 ToolPlugin 接口" styleClass="step-title">
+                                    <font>
+                                        <Font size="16.0" />
+                                    </font>
+                                </Label>
+                                <TextArea editable="false" wrapText="true" prefRowCount="20"
+                                          styleClass="code-area">
+public class MyPlugin implements ToolPlugin {
+    private PluginContext context;
+    
+    @Override
+    public String getPluginId() {
+        return "my-plugin";
+    }
+    
+    @Override
+    public String getPluginName() {
+        return "我的插件";
+    }
+    
+    @Override
+    public String getVersion() {
+        return "1.0.0";
+    }
+    
+    @Override
+    public void initialize(PluginContext context) {
+        this.context = context;
+    }
+    
+    @Override
+    public Node createUI() {
+        return new Label("我的插件界面");
+    }
+    
+    @Override
+    public void onActivate() {}
+    
+    @Override
+    public void onDeactivate() {}
+    
+    @Override
+    public void destroy() {}
+    
+    @Override
+    public boolean isHotLoadable() {
+        return true;
+    }
+}
+                                </TextArea>
+                                
+                                <Label text="3. 配置 MANIFEST.MF" styleClass="step-title">
+                                    <font>
+                                        <Font size="16.0" />
+                                    </font>
+                                </Label>
+                                <Label text="在 Maven 中配置 maven-jar-plugin 来生成所需的 MANIFEST.MF 信息" 
+                                       wrapText="true" />
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </content>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

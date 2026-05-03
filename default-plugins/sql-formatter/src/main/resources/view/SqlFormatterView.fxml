@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.javafxtools.plugin.sql.SqlFormatterController"
+            prefHeight="600.0" prefWidth="900.0">
+    
+    <top>
+        <VBox spacing="5.0" padding="10.0" style="-fx-background-color: #f8f9fa;">
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Label text="缩进大小: " />
+                <ComboBox fx:id="indentSizeCombo" prefWidth="80.0" />
+                <CheckBox fx:id="uppercaseKeywordsCheck" text="关键字大写" />
+                <CheckBox fx:id="addLineBreaksCheck" text="添加换行" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="formatBtn" text="格式化" onAction="#handleFormat"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                <Button fx:id="minifyBtn" text="压缩" onAction="#handleMinify"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white;" />
+                <Button fx:id="copyBtn" text="复制结果" onAction="#handleCopy"
+                        style="-fx-background-color: #1abc9c; -fx-text-fill: white;" />
+                <Button fx:id="clearBtn" text="清空" onAction="#handleClear"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <VBox spacing="5.0" padding="5.0">
+                <Label text="输入 SQL:" style="-fx-font-weight: bold;" />
+                <TextArea fx:id="inputArea" wrapText="true" VBox.vgrow="ALWAYS"
+                          style="-fx-font-family: 'Consolas', 'Monaco', monospace; -fx-font-size: 13;" />
+            </VBox>
+            
+            <VBox spacing="5.0" padding="5.0">
+                <Label text="输出结果:" style="-fx-font-weight: bold;" />
+                <TextArea fx:id="outputArea" wrapText="true" VBox.vgrow="ALWAYS"
+                          style="-fx-font-family: 'Consolas', 'Monaco', monospace; -fx-font-size: 13;" />
+            </VBox>
+        </SplitPane>
+    </center>
+    
+    <bottom>
+        <HBox padding="5 10 5 10" style="-fx-background-color: #ecf0f1;">
+            <Label fx:id="statusLabel" text="就绪" />
+        </HBox>
+    </bottom>
+</BorderPane>
