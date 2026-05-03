@@ -91,7 +91,10 @@ Plugin-Author: Developer
                                                 </font>
                                             </Label>
                                         </HBox>
-                                        <VBox spacing="5.0" padding="0 0 0 20 0">
+                                        <VBox spacing="5.0">
+                                            <VBox.margin>
+                                                <Insets left="20.0" />
+                                            </VBox.margin>
                                             <Label text="步骤：" />
                                             <Label text="• 将插件 JAR 文件复制到应用目录下的 plugins/ 文件夹" />
                                             <Label text="• 重启应用程序" />
@@ -107,7 +110,10 @@ Plugin-Author: Developer
                                                 </font>
                                             </Label>
                                         </HBox>
-                                        <VBox spacing="5.0" padding="0 0 0 20 0">
+                                        <VBox spacing="5.0">
+                                            <VBox.margin>
+                                                <Insets left="20.0" />
+                                            </VBox.margin>
                                             <Label text="步骤：" />
                                             <Label text="• 点击顶部菜单栏的「插件管理」按钮" />
                                             <Label text="• 选择「热安装」选项卡" />
