@@ -1,9 +1,0 @@
-Manifest-Version: 1.0
-Plugin-Id: json-formatter
-Plugin-Name: JSON 格式化工具
-Plugin-Version: 1.0.0
-Plugin-Description: 提供 JSON 字符串格式化、压缩和语法校验功能
-Plugin-Main-Class: com.javafxtools.plugin.json.JsonFormatterPlugin
-Plugin-Hot-Loadable: true
-Plugin-Category: Formatter
-Plugin-Author: JavaFX Tools Team

@@ -1,8 +1,0 @@
-com\javafxtools\plugin\api\ToolPlugin.class
-module-info.class
-com\javafxtools\plugin\exception\PluginLoadException.class
-com\javafxtools\plugin\model\PluginMetadata.class
-com\javafxtools\plugin\exception\PluginInitializeException.class
-com\javafxtools\plugin\context\PluginContext.class
-com\javafxtools\plugin\exception\PluginUnloadException.class
-com\javafxtools\plugin\model\PluginState.class
