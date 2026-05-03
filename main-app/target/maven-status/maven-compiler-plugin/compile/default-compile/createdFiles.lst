@@ -1,0 +1,11 @@
+com\javafxtools\main\plugin\PluginManager.class
+com\javafxtools\main\plugin\PluginWrapper.class
+com\javafxtools\main\controller\MainController.class
+com\javafxtools\main\plugin\PluginInstaller$1.class
+module-info.class
+com\javafxtools\main\plugin\PluginInstaller.class
+com\javafxtools\main\view\PluginListCell.class
+com\javafxtools\main\plugin\DefaultPluginContext.class
+com\javafxtools\main\controller\PluginManagerController.class
+com\javafxtools\main\plugin\PluginManager$PluginListener.class
+com\javafxtools\main\MainApp.class
