@@ -2,38 +2,65 @@
 title JavaFX Tools - Desktop Tool Suite
 setlocal
 
-set JAVA_HOME=C:\Program Files\Java\jdk-17
-set PATH=%JAVA_HOME%\bin;%PATH%
+echo ========================================
+echo Starting JavaFX Tools
+echo ========================================
+echo.
 
 set SCRIPT_DIR=%~dp0
 cd /d "%SCRIPT_DIR%"
 
-if not exist "default-plugins" (
-    echo Creating default-plugins directory...
-    mkdir default-plugins
+if not exist "default-plugins" mkdir default-plugins
+if not exist "plugins" mkdir plugins
+
+where mvn >nul 2>&1
+if %ERRORLEVEL% neq 0 (
+    echo [ERROR] Maven not found!
+    echo.
+    echo JavaFX is NOT included in JDK 17+ (since Java 11).
+    echo You MUST use Maven's javafx:run plugin to run this application.
+    echo.
+    echo Please install Maven: https://maven.apache.org/download.cgi
+    pause
+    exit /b 1
 )
 
-if not exist "plugins" (
-    echo Creating plugins directory...
-    mkdir plugins
-)
-
-echo Starting JavaFX Tools...
+echo [INFO] Maven found.
+echo [INFO] Using javafx:run plugin (auto-downloads JavaFX)
+echo.
+echo ========================================
+echo Important Notes
+echo ========================================
+echo.
+echo - JavaFX is SEPARATE from JDK since Java 11
+echo - Maven's javafx:run will auto-download JavaFX dependencies
+echo - First run may take a few minutes to download dependencies
+echo.
+echo ========================================
+echo Running Application
+echo ========================================
 echo.
 
-if exist "main-app\target\main-app-1.0.0.jar" (
-    echo Found built JAR, running with classpath...
-    java -cp "main-app\target\main-app-1.0.0.jar;main-app\target\lib\*;plugin-api\target\classes" com.javafxtools.main.MainApp
-) else (
-    echo Building project first...
-    call mvnw.cmd clean package -DskipTests
-    if %ERRORLEVEL% equ 0 (
-        echo Build successful, starting application...
-        java -cp "main-app\target\main-app-1.0.0.jar;main-app\target\lib\*;plugin-api\target\classes" com.javafxtools.main.MainApp
-    ) else (
-        echo Build failed, attempting to run with Maven...
-        mvnw.cmd javafx:run -pl main-app
-    )
-)
+mvn javafx:run -pl main-app
 
-pause
+if %ERRORLEVEL% neq 0 (
+    echo.
+    echo ========================================
+    echo [ERROR] Failed to run application!
+    echo ========================================
+    echo.
+    echo Common solutions:
+    echo.
+    echo 1. First time run? Dependencies may need to be installed:
+    echo    Run: build.bat
+    echo    Or:  mvn clean install -DskipTests
+    echo.
+    echo 2. Maven cache has old errors?
+    echo    Run: clean-cache.bat
+    echo.
+    echo 3. Network issue?
+    echo    Check your internet connection (Maven needs to download JavaFX)
+    echo.
+    pause
+    exit /b 1
+)

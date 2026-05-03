@@ -1,0 +1,5 @@
+default-plugins/json-formatter/target/*
+default-plugins/json-formatter/target/classes/module-info.class
+default-plugins/json-formatter/target/classes/com/javafxtools/plugin/json/*
+
+default-plugins/json-formatter/target/classes/com/javafxtools/plugin/json/JsonFormatterController.class
